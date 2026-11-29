@@ -113,7 +113,7 @@
         "Year-wise",
         "1000+ Questions"
       ],
-      "featured": false,
+      "featured": true,
       "available": true
     },
     {
@@ -179,7 +179,7 @@
         "17 Years",
         "Solutions"
       ],
-      "featured": false,
+      "featured": true,
       "available": true
     },
     {
@@ -201,7 +201,7 @@
         "IIT-JAM",
         "481 PYQs"
       ],
-      "featured": false,
+      "featured": true,
       "available": true
     }
   ]
