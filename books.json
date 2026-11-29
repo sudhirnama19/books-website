@@ -13,7 +13,8 @@
     "category": "One of the values in 'categories'. A new value automatically creates a new filter button.",
     "buyLabel": "Text on the button, e.g. \"Buy Now\" or \"Read Now\".",
     "available": "false shows a 'Coming Soon' button instead of the buy link.",
-    "featured": "true adds a small gold 'New' ribbon on the card."
+    "featured": "true puts the book at the TOP of the list (all featured books first, each group in the order they appear in this file) and shows a small gold 'Featured' ribbon on the card. Use it for new launches or your best sellers.",
+    "buyUrl": "Must be an https link on sudhirnama.in, amazon.in, amzn.in, amzn.to, amazon.com or play.google.com. Any other domain is blocked automatically, so a tampered copy of this file cannot send students to a fake payment page."
   },
   "site": {
     "title": "Sudhir Nama — Books",
@@ -37,7 +38,7 @@
       "price": null,
       "currency": "INR",
       "buyLabel": "Buy Now",
-      "buyUrl": "https://www.sudhirnama.in/p/organic-reactions-and-mechanism-book-by.html",
+      "buyUrl": "https://www.sudhirnama.in/p/almost-there-review-pay.html?book=Organic+Reactions+And+Mechanism",
       "category": "Organic Chemistry",
       "language": "Hindi",
       "format": "Paperback",
@@ -113,7 +114,7 @@
         "Year-wise",
         "1000+ Questions"
       ],
-      "featured": true,
+      "featured": false,
       "available": true
     },
     {
@@ -179,7 +180,7 @@
         "17 Years",
         "Solutions"
       ],
-      "featured": true,
+      "featured": false,
       "available": true
     },
     {
@@ -201,7 +202,7 @@
         "IIT-JAM",
         "481 PYQs"
       ],
-      "featured": true,
+      "featured": false,
       "available": true
     }
   ]
