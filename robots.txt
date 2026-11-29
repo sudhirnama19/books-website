@@ -1,0 +1,6 @@
+# books.sudhirnama.in — official book list of Sudhir Nama
+User-agent: *
+Allow: /
+Disallow: /*?book=
+
+Sitemap: https://books.sudhirnama.in/sitemap.xml
