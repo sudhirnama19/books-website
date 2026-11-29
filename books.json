@@ -1,0 +1,208 @@
+{
+  "_howto": {
+    "add_a_book": "Copy the last object in the 'books' array, paste it above the closing bracket, and change the values. Put your newest book FIRST — the page shows them in this order.",
+    "required_fields": [
+      "id",
+      "title",
+      "cover",
+      "description",
+      "buyUrl"
+    ],
+    "id": "A short unique slug, lowercase, no spaces (e.g. \"organic-reactions-and-mechanism\"). Used for the shareable link ?book=your-id",
+    "price": "Number only, e.g. 299. Leave null to hide the price badge.",
+    "category": "One of the values in 'categories'. A new value automatically creates a new filter button.",
+    "buyLabel": "Text on the button, e.g. \"Buy Now\" or \"Read Now\".",
+    "available": "false shows a 'Coming Soon' button instead of the buy link.",
+    "featured": "true adds a small gold 'New' ribbon on the card."
+  },
+  "site": {
+    "title": "Sudhir Nama — Books",
+    "url": "https://books.sudhirnama.in/",
+    "mainSite": "https://www.sudhirnama.in/",
+    "author": "Sudhir Nama"
+  },
+  "categories": [
+    "Organic Chemistry",
+    "Inorganic Chemistry",
+    "Competitive Exam PYQs",
+    "Exam Guide"
+  ],
+  "books": [
+    {
+      "id": "organic-reactions-and-mechanism",
+      "title": "Organic Reactions And Mechanism",
+      "subtitle": "Paperback Edition",
+      "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiS44YNoLAUKCKvWoz2MsB4f5HYpWazaQzw5E3oZ9l6RMIffc5I5SFU2YcszF6GJmnfmwPRvIBhWHtaQ7k4X-jkdwNaC41P3-6lE5SBZ_00J1KZBwr6ZeQOLEfRj4vw-z8_ooCFwSLbbdZgYCz5lH83icrO5Hb5LXjLhfYlasNw-CogcnqWzwLl0CzmRTM/s1200-rw/organic-reactions-and-mechanism-book-by-sudhir-nama.webp",
+      "description": "A concise textbook of organic chemistry in Hindi medium, specifically designed to help students preparing for their board exam, NEET and IIT-JEE.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/almost-there-review-pay.html?book=Organic+Reactions+And+Mechanism",
+      "category": "Organic Chemistry",
+      "language": "Hindi",
+      "format": "Paperback",
+      "tags": [
+        "NEET",
+        "JEE",
+        "Board Exam",
+        "Hindi Medium"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "pericyclic-reactions-and-rearrangements",
+      "title": "Pericyclic Reactions And Rearrangements",
+      "subtitle": "A Comprehensive Guide",
+      "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxiNPK8BoAksbdyvjbwngYhV6hms7gs0ANjHD9HLk00u5fwnTB_1zW11rEY2bHkV69PuxViboAZ-V2yksXSyPTHIXlR2MgbUrkL9uk2uJjDdlIxx_v9p9AYcINyx7H4qaou19fY-jEuAMuxY7zYgkAR3xdlVkZOqPsKebz9vTJYLsU4ZksfCNCerOYd1A/s1200-rw/pericyclic-reactions-and-rearrangment-book-by-sudhir-nama.webp",
+      "description": "A comprehensive guide that provides an in-depth exploration of this fundamental topic in organic chemistry. With detailed explanations and illustrative examples, it elucidates the mechanisms, applications and significance of pericyclic reactions in modern chemical synthesis.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/pericyclic-reactions-and-rearrangements.html",
+      "category": "Organic Chemistry",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "CSIR-NET",
+        "GATE",
+        "IIT-JAM",
+        "M.Sc"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "vijay-sankhnaad",
+      "title": "Vijay Sankhnaad",
+      "subtitle": "A Personal Mentor And Exam Guide For NEET & JEE Aspirants",
+      "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgPayOecS2sghqv4FiskJrnYkIbe8A6cftP184YxZ9j1yRtc-yAHT0tgot-wOs-Nive8BNi5EOoE-P4M1EoHIGFqfu3swHSDuCDokp7oWBQoB_nGmd6uwa-YhGBOvxZE68yUo-mWV30MdyH83gwu5MupjRX0b4r1IlBn3iwS0_otAPv6B0C55y88yfYs8/s1200-rw/vijay-sankhnaad-book-by-sudhir-nama.webp",
+      "description": "\"Vijay Sankhnaad\" is a personal mentor and guide for NEET and JEE aspirants, offering a comprehensive and supportive approach to preparing for these highly competitive entrance exams.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Read Now",
+      "buyUrl": "https://www.sudhirnama.in/p/vijay-sankhnaad-personal-mentor-and.html",
+      "category": "Exam Guide",
+      "language": "Hindi",
+      "format": "Paperback",
+      "tags": [
+        "NEET",
+        "JEE",
+        "Motivation",
+        "Strategy"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "gate-chemistry-pyqs-master-book",
+      "title": "GATE Chemistry PYQs Master Book",
+      "subtitle": "2000 to 2026",
+      "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBXn0knCVOlh6UrhKXkN2C4PajYZ77L5Vmkz7hVGOjbKIuMLRbcipqPG9wczbRgrrHO_XkNDjhe6txBRQFqHhG2KB-R54EjraqdrekuihnFVo8lHZH0foAxAfZQPXdbgSChxk_tQ92fBy7igf72LZPMkItAkyJkmhahcEJqTqcNjVlWK4NCnBMXcISSgw/s1600/1000971077.webp",
+      "description": "GATE Chemistry PYQs Master Book (2000–2026) covers every GATE Chemistry (CY) paper from 2000 to 2026, arranged year-wise, with over 1,000 previous year questions.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/almost-there-review-pay.html?book=GATE+CHEMISTRY+PYQs+Master+Book",
+      "category": "Competitive Exam PYQs",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "GATE",
+        "PYQs",
+        "Year-wise",
+        "1000+ Questions"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "name-reactions-and-rearrangements",
+      "title": "Name Reactions And Rearrangements",
+      "subtitle": "Exam-Focused Textbook",
+      "cover": "https://blogger.googleusercontent.com/img/a/AVvXsEit5gknq3-xVmRL9CNnrEGsLkZ08LQrFaOrSE-UvlC3M0LTUYwwXy9jBo1klFjoIG9CDCzOCI66_rAnhA2Dz49VyBuSdhSb1mkq9DUoz7u5H6r6tIOxHw5NoxRptxrWASBjJmJPOCk2yHh5Cv6_Vo83bTC8AfjXimBpMga7RWpZS5kWdh_CcA1G99CZ-w8=s1200",
+      "description": "An exam-focused textbook crafted for CSIR-NET, GATE and IIT-JAM aspirants, providing a clear and structured approach to mastering important organic name reactions and rearrangements with step-by-step mechanisms that simplify complex concepts.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/name-reactions-and-rearrangement-book.html",
+      "category": "Organic Chemistry",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "CSIR-NET",
+        "GATE",
+        "IIT-JAM",
+        "Mechanisms"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "coordination-chemistry-on-fingertips",
+      "title": "Coordination Chemistry On Fingertips",
+      "subtitle": "Quick Revision Guide",
+      "cover": "https://blogger.googleusercontent.com/img/a/AVvXsEjgPOiqYvU1MBebCnASgLXUZEAqVe7IOHoIDmeBlXAI--vMGtaNtuoekkFeu1iGZZv888QRWOzRv71wK0PtsFjEY-b15YyIu0OdNKyCOCaXdH8xnfRtATuHPELYdhZJrqlDeNvauEIEnybksLareStoR4ge1q8uIceqUT3qkUqDczqv9IpKyG2wmVTYn1U=s1200",
+      "description": "An exam-oriented guide for CSIR-NET, GATE, IIT-JAM and M.Sc entrances, featuring concise theory, key points, exam tips and quick memory aids, with solved examples, shortcuts, practice questions and 700+ solved PYQs.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/coordination-chemistry-on-fingertips.html",
+      "category": "Inorganic Chemistry",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "CSIR-NET",
+        "GATE",
+        "IIT-JAM",
+        "700+ PYQs"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "iit-jam-360-chemistry-pyq-book",
+      "title": "IIT-JAM 360° Chemistry PYQ Book",
+      "subtitle": "2010 to 2026",
+      "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpzXsevwSCKHvHa9Qm0b-hEeDcj1PGOGG3bPovVle-bH3xnhg_9r2Z9UtwqghwT_Ap4ALw7qJLmbvFMtJsb4iglNNcNoHbmkZuy1bQ_ONUBcEaA0QV0Giva4wcl8XhXrlaSFPJYyGT7ZX0awUc7uroK3BTZGywvbyF1qUJH-lBD3b92OcRQ7cAMvgXUK4/s1600/1000977557.webp",
+      "description": "A comprehensive collection of 17 years of IIT-JAM Chemistry question papers with answer keys, detailed solutions and smart hints.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/iit-jam-chemistry-pyq-book-2010-to-2026.html",
+      "category": "Competitive Exam PYQs",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "IIT-JAM",
+        "PYQs",
+        "17 Years",
+        "Solutions"
+      ],
+      "featured": false,
+      "available": true
+    },
+    {
+      "id": "organometallic-chemistry-made-easy",
+      "title": "Organometallic Chemistry Made Easy",
+      "subtitle": "With Short Tricks & Mind Maps",
+      "cover": "https://blogger.googleusercontent.com/img/a/AVvXsEgrsVzquAtT7VQZW_nYXj3VBWiKzKgmqZmTIPOdNeAUnw5xpvV6tU3l43jWsj78bqXnT7eJmlKwSFblKjekMO0GAAyxL9X6kPtwOp9K6b3NFazxNk8on1KO4jr7xvOOoWcoGj_sn2IBqAoAWI84n4lT1jXJEW3p3bUOdQt3xxSV1uUoXIhxTDlq5aIuHzY=s1600",
+      "description": "A complete, exam-focused organometallic chemistry book with short tricks, mind maps and 481 solved PYQs for CSIR-NET, GATE and IIT-JAM.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/organometallic-chemistry-made-easy-book.html",
+      "category": "Inorganic Chemistry",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "CSIR-NET",
+        "GATE",
+        "IIT-JAM",
+        "481 PYQs"
+      ],
+      "featured": false,
+      "available": true
+    }
+  ]
+}
