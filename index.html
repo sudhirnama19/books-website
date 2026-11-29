@@ -1149,7 +1149,7 @@ html.is-framed #clone-warning{
     coverWrap.setAttribute('aria-label', 'View details of ' + book.title);
     coverWrap.addEventListener('click', function () { openModal(book); });
 
-    if (book.featured) coverWrap.appendChild(el('span', 'book-flag', 'Featured'));
+    if (book.featured) coverWrap.appendChild(el('span', 'book-flag', 'New'));
 
     if (book.cover) {
       var img = el('img');
