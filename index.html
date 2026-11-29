@@ -10,6 +10,8 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#007e65">
 <meta name="author" content="Sudhir Nama">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; script-src 'sha256-i85qhPvl/Mw7J1UtroHOpb/vJeRIC1OtV9BVj63Ifko=' 'sha256-9Pv301DeApoV/ocf4ZUn6x2qv/38aBbYIO7uAnAn17g='; style-src 'sha256-zlY3VXlR0JsXyd5XYEv99Bne4be1R7+0q3DwrJHArRY=' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://blogger.googleusercontent.com https://cdn.jsdelivr.net/gh/sudhirnama19/website-assets/ https://cdn.jsdelivr.net/gh/sudhirnama19/website-assets@main/ https://www.sudhirnama.in https://images.sudhirnama.in; connect-src 'self'">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sudhir Nama — Chemistry Spark">
@@ -19,6 +21,7 @@
 <meta property="og:image" content="https://images.sudhirnama.in/images/sudhir-nama.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sudhir Nama — Chemistry books and exam guides">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@sudhirnama">
@@ -26,7 +29,35 @@
 <meta name="twitter:title" content="Books by Sudhir Nama — Chemistry Spark">
 <meta name="twitter:description" content="Organic, inorganic and organometallic chemistry books, plus CSIR-NET, GATE, IIT-JAM and NEET/JEE guides by Sudhir Nama.">
 <meta name="twitter:image" content="https://images.sudhirnama.in/images/sudhir-nama.webp">
+<meta name="twitter:image:alt" content="Sudhir Nama — Chemistry books and exam guides">
 
+<script>
+/* Official-domain + anti-framing guard (runs first, before anything is shown).
+   FAIL-CLOSED: the page stays hidden until this script marks it "is-verified".
+   Hosts must match EXACTLY - no wildcards (a wildcard on *.github.io would let anyone's GitHub site pass). */
+(function () {
+  'use strict';
+  var OFFICIAL_HOSTS = ['books.sudhirnama.in', 'www.sudhirnama.in', 'sudhirnama.in', 'sudhirnama19.github.io'];
+  var DEV_HOSTS = ['localhost', '127.0.0.1'];
+  var de = document.documentElement;
+  var official = false, framed = true;
+  try {
+    var host = String(location.hostname || '').toLowerCase().replace(/\.$/, '');
+    var dev = DEV_HOSTS.indexOf(host) !== -1;
+    official = (location.protocol === 'https:' && OFFICIAL_HOSTS.indexOf(host) !== -1) ||
+               (dev && (location.protocol === 'http:' || location.protocol === 'https:'));
+  } catch (e) { official = false; }
+  try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  var cls = '';
+  if (!official) cls += ' is-unofficial';
+  if (framed) {
+    cls += ' is-framed';
+    try { window.top.location.replace(location.href); } catch (e) { /* cross-origin parent: page stays hidden */ }
+  }
+  if (official && !framed) cls += ' is-verified';
+  de.className += cls;
+})();
+</script>
 <link rel="icon" href="https://www.sudhirnama.in/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://www.sudhirnama.in/favicon.ico">
 
@@ -34,8 +65,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://blogger.googleusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/sudhirnama19/website-assets@main/images/sudhir-nama-image-400.webp" fetchpriority="high">
 
 <style>
@@ -81,6 +111,28 @@ button{font-family:inherit}
 
 .container{width:1180px;max-width:100%;margin:0 auto;padding:0 15px}
 [hidden]{display:none !important}
+
+/* FAIL-CLOSED: nothing but the warning / no-JS note is visible unless the head guard verified the page. */
+html:not(.is-verified) body > *:not(#clone-warning):not(#js-note){display:none !important}
+#clone-warning{display:none}
+html.is-unofficial #clone-warning,
+html.is-framed #clone-warning{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:fixed;inset:0;z-index:2147483647;
+  background:#b3261e;color:#fff;
+  padding:24px 18px;
+  font-family:'Barlow',Arial,sans-serif;
+  font-size:17px;line-height:1.6;
+  text-align:center;
+  overflow:auto;
+}
+#clone-warning strong{display:block;font-size:26px;margin-bottom:10px;letter-spacing:.2px}
+#clone-warning b{color:#ffe082}
+#clone-warning p{max-width:620px;margin:0 0 10px}
+#clone-warning code{background:rgba(0,0,0,.25);padding:2px 8px;border-radius:4px;word-break:break-all}
+#clone-warning a{display:inline-block;margin-top:12px;background:#fff;color:#7f1a14;font-weight:800;padding:12px 26px;border-radius:40px}
+#js-note{font-family:'Barlow',Arial,sans-serif;padding:40px 18px;text-align:center}
+#js-note a{font-weight:700}
 
 .skip-link{
   position:absolute;left:-9999px;top:0;z-index:9999;background:var(--main);color:#fff;
@@ -223,8 +275,6 @@ button{font-family:inherit}
 }
 .btn-solid{background:var(--main);color:#fff}
 .btn-solid:hover{background:#006b56;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,126,101,.25)}
-.btn-ghost{background:#e5e5e5;color:#000}
-.btn-ghost:hover{background:var(--main);color:#fff;transform:translateY(-2px)}
 
 /* ============================================================
    Section title bar — same as #Main-title in the theme
@@ -616,8 +666,11 @@ button{font-family:inherit}
   .chem-bg{display:block}
 }
 @media (max-width:1024px){
-  .books-grid,.books-state{grid-template-columns:repeat(2,1fr)}
   .main-nav a{font-size:12px;padding:8px 9px}
+}
+/* 3 cards per row stays until 900px, then 2 */
+@media (max-width:900px){
+  .books-grid,.books-state{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:880px){
   .top-bar-social{display:none}
@@ -664,12 +717,26 @@ button{font-family:inherit}
   .reveal{opacity:1;transform:none}
 }
 @media print{
-  .site-header,.books-toolbar,.filter-chips,.back-top,.footer-social,.modal-close{display:none !important}
+  #header-wrap,.books-toolbar,.filter-chips,.back-top,.footer-social,.modal-close{display:none !important}
   .service-content{box-shadow:none;border:1px solid #ddd}
 }
 </style>
 </head>
 <body>
+<div id="clone-warning" role="alert">
+  <strong>&#9888; This is NOT the official website</strong>
+  <p>You are on <code id="cloneHost">an unknown address</code>. This page may be a copy made to steal money or personal data.</p>
+  <p>The only official addresses are <b>books.sudhirnama.in</b> and <b>www.sudhirnama.in</b>.
+  Do not enter card numbers, UPI IDs, OTPs or passwords here, and do not place any order.</p>
+  <a href="https://books.sudhirnama.in/" target="_blank" rel="noopener noreferrer">Open the official website</a>
+</div>
+<noscript>
+  <div id="js-note">
+    <h1>JavaScript is needed to show this page</h1>
+    <p>Please enable JavaScript, or visit the official site: <a href="https://www.sudhirnama.in/">www.sudhirnama.in</a>.</p>
+  </div>
+</noscript>
+
 <a class="skip-link" href="#books">Skip to books</a>
 
 <!-- ================= HEADER ================= -->
@@ -770,7 +837,7 @@ button{font-family:inherit}
     <div class="sort-box">
       <label class="sr-only" for="bookSort">Sort books</label>
       <select id="bookSort">
-        <option value="default">Newest first</option>
+        <option value="default">Featured first</option>
         <option value="title">Title A–Z</option>
         <option value="category">Category</option>
       </select>
@@ -799,12 +866,6 @@ button{font-family:inherit}
     <button class="btn btn-solid" id="retryLoad" type="button">Try again</button>
   </div>
 
-  <noscript>
-    <div class="books-empty">
-      <h3>JavaScript is needed to show the book list</h3>
-      <p>All books are also listed on <a href="https://www.sudhirnama.in/">sudhirnama.in</a>.</p>
-    </div>
-  </noscript>
 </main>
 
 <!-- ================= ACADEMIC & SOCIAL PROFILES ================= -->
@@ -945,7 +1006,7 @@ button{font-family:inherit}
       <ul class="modal-meta" id="modalMeta"></ul>
       <span class="book-price-badge" id="modalPrice" hidden></span>
       <div class="modal-actions">
-        <a class="btn btn-solid" id="modalBuy" href="#" target="_blank" rel="noopener noreferrer">Buy Now</a>
+        <a class="btn btn-solid" id="modalBuy" rel="noopener noreferrer">Buy Now</a>
         <button class="modal-share" id="modalShare" type="button">
           <i class="fa-solid fa-link" aria-hidden="true"></i> Copy link
         </button>
@@ -957,6 +1018,15 @@ button{font-family:inherit}
 <script>
 (function () {
   'use strict';
+
+  /* Fail closed: do nothing unless the head guard verified this exact host and that we are not framed.
+     The host is re-checked here so removing only the head guard does not unlock the page. */
+  var de = document.documentElement;
+  var hostNow = (location.hostname || '').toLowerCase().replace(/\.$/, '');
+  var cloneHost = document.getElementById('cloneHost');
+  if (cloneHost && hostNow) cloneHost.textContent = hostNow;
+  var HOSTS_OK = ['books.sudhirnama.in', 'www.sudhirnama.in', 'sudhirnama.in', 'sudhirnama19.github.io', 'localhost', '127.0.0.1'];
+  if (!/(^|\s)is-verified(\s|$)/.test(de.className) || HOSTS_OK.indexOf(hostNow) === -1) return;
 
   var DATA_URL = 'books.json';
   var state = { books: [], query: '', category: 'All', sort: 'default', ready: false };
@@ -987,6 +1057,36 @@ button{font-family:inherit}
     var sym = currency === 'INR' || !currency ? '\u20B9' : '';
     return sym + (sym ? n.toLocaleString('en-IN') : n.toLocaleString('en-US') + ' ' + currency);
   }
+  /* Only these hosts may ever appear behind a Buy button (exact host or a listed subdomain).
+     Only absolute https links are allowed - no http, no relative paths, no user:pass@ tricks. */
+  var BUY_HOSTS = [
+    'sudhirnama.in', 'books.sudhirnama.in', 'www.sudhirnama.in',
+    'amazon.in', 'www.amazon.in', 'amzn.in', 'amzn.to',
+    'amazon.com', 'www.amazon.com', 'play.google.com'
+  ];
+  function safeBuyUrl(raw) {
+    if (!raw || !/^https:\/\//i.test(raw)) return '';
+    var u;
+    try { u = new URL(raw); } catch (e) { return ''; }
+    if (u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return '';
+    var host = u.hostname.toLowerCase().replace(/\.$/, '');
+    if (BUY_HOSTS.indexOf(host) === -1) {
+      if (window.console && console.warn) console.warn('Blocked buy link on an unapproved domain: ' + raw);
+      return '';
+    }
+    return u.href;
+  }
+  /* Covers: https from the hosts allowed by the CSP, or a same-site relative path. */
+  var IMG_HOSTS = ['blogger.googleusercontent.com', 'cdn.jsdelivr.net', 'www.sudhirnama.in', 'images.sudhirnama.in'];
+  function safeImageUrl(raw) {
+    if (!raw) return '';
+    var u;
+    try { u = new URL(raw, window.location.href); } catch (e) { return ''; }
+    if (u.origin === window.location.origin && !/^[a-z][a-z0-9+.-]*:/i.test(raw) && raw.indexOf('//') !== 0) return u.href;
+    if (u.protocol !== 'https:' || u.username || u.password) return '';
+    return IMG_HOSTS.indexOf(u.hostname.toLowerCase()) !== -1 ? u.href : '';
+  }
+
   function normalise(raw) {
     if (!raw || typeof raw !== 'object') return null;
     var title = String(raw.title || '').trim();
@@ -996,12 +1096,12 @@ button{font-family:inherit}
       id: id || 'book',
       title: title,
       subtitle: String(raw.subtitle || '').trim(),
-      cover: String(raw.cover || '').trim(),
+      cover: safeImageUrl(String(raw.cover || '').trim()),
       description: String(raw.description || '').trim(),
       price: raw.price == null || raw.price === '' ? null : Number(raw.price),
       currency: raw.currency || 'INR',
       buyLabel: String(raw.buyLabel || 'Buy Now').trim(),
-      buyUrl: String(raw.buyUrl || '').trim(),
+      buyUrl: safeBuyUrl(String(raw.buyUrl || '').trim()),
       category: String(raw.category || 'Books').trim(),
       language: String(raw.language || '').trim(),
       format: String(raw.format || '').trim(),
@@ -1023,7 +1123,14 @@ button{font-family:inherit}
 
   function visibleBooks() {
     var list = state.books.filter(matches);
-    if (state.sort === 'title') {
+    if (state.sort === 'default') {
+      /* featured:true books float to the top, each group keeps the order from books.json */
+      var featured = [], rest = [];
+      for (var i = 0; i < list.length; i++) {
+        (list[i].featured ? featured : rest).push(list[i]);
+      }
+      list = featured.concat(rest);
+    } else if (state.sort === 'title') {
       list = list.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
     } else if (state.sort === 'category') {
       list = list.slice().sort(function (a, b) {
@@ -1042,7 +1149,7 @@ button{font-family:inherit}
     coverWrap.setAttribute('aria-label', 'View details of ' + book.title);
     coverWrap.addEventListener('click', function () { openModal(book); });
 
-    if (book.featured) coverWrap.appendChild(el('span', 'book-flag', 'New'));
+    if (book.featured) coverWrap.appendChild(el('span', 'book-flag', 'Featured'));
 
     if (book.cover) {
       var img = el('img');
@@ -1051,7 +1158,11 @@ button{font-family:inherit}
       img.loading = 'lazy';
       img.decoding = 'async';
       img.width = 400; img.height = 260;
-      img.addEventListener('error', function () { img.style.display = 'none'; });
+      img.addEventListener('error', function () {
+        var fb = el('span', 'service-title', book.title);
+        fb.style.padding = '0 20px';
+        if (img.parentNode) img.parentNode.replaceChild(fb, img);
+      });
       coverWrap.appendChild(img);
     } else {
       var ph = el('span', 'service-title', book.title);
@@ -1061,7 +1172,7 @@ button{font-family:inherit}
     card.appendChild(coverWrap);
 
     var details = el('div', 'service-content-details');
-    details.appendChild(el('h2', 'service-title', book.title));
+    details.appendChild(el('h3', 'service-title', book.title));
     if (book.subtitle) details.appendChild(el('p', 'book-sub', book.subtitle));
     details.appendChild(el('p', 'service-snippet', book.description));
 
@@ -1069,17 +1180,19 @@ button{font-family:inherit}
     if (priceText) details.appendChild(el('span', 'book-price-badge', priceText));
 
     var action = el('div', 'service-action');
-    var link = el('a', null, book.available ? book.buyLabel : 'Coming Soon');
-    if (book.available && book.buyUrl) {
-      link.href = book.buyUrl;
+    var buyHref = safeBuyUrl(book.buyUrl);
+    var canBuy = book.available && !!buyHref;
+    var link = el('a', null, canBuy ? book.buyLabel : (book.available ? 'Unavailable' : 'Coming Soon'));
+    if (canBuy) {
+      link.href = buyHref;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.setAttribute('aria-label', book.buyLabel + ': ' + book.title);
     } else {
-      link.href = '#';
+      /* no href: the element cannot be focused or activated from the keyboard either */
       link.className = 'is-disabled';
+      link.setAttribute('role', 'link');
       link.setAttribute('aria-disabled', 'true');
-      link.addEventListener('click', function (e) { e.preventDefault(); });
     }
     action.appendChild(link);
     details.appendChild(action);
@@ -1125,8 +1238,15 @@ button{font-family:inherit}
     $('modalDesc').textContent = book.description;
 
     var cover = $('modalCover');
-    cover.src = book.cover;
-    cover.alt = book.title + ' — book cover';
+    if (book.cover) {
+      cover.src = book.cover;
+      cover.alt = book.title + ' — book cover';
+      cover.hidden = false;
+    } else {
+      cover.removeAttribute('src');
+      cover.alt = '';
+      cover.hidden = true;
+    }
 
     var meta = $('modalMeta');
     meta.textContent = '';
@@ -1140,14 +1260,19 @@ button{font-family:inherit}
     price.hidden = !priceText;
 
     var buy = $('modalBuy');
-    buy.textContent = book.available ? book.buyLabel : 'Coming Soon';
-    if (book.available && book.buyUrl) {
-      buy.href = book.buyUrl;
+    var buyHref = safeBuyUrl(book.buyUrl);
+    var canBuy = book.available && !!buyHref;
+    buy.textContent = canBuy ? book.buyLabel : (book.available ? 'Unavailable' : 'Coming Soon');
+    if (canBuy) {
+      buy.href = buyHref;
+      buy.target = '_blank';
+      buy.rel = 'noopener noreferrer';
       buy.removeAttribute('aria-disabled');
       buy.style.pointerEvents = '';
       buy.style.opacity = '';
     } else {
-      buy.href = '#';
+      buy.removeAttribute('href');      /* Enter key can no longer open a blank tab */
+      buy.removeAttribute('target');
       buy.setAttribute('aria-disabled', 'true');
       buy.style.pointerEvents = 'none';
       buy.style.opacity = '.55';
@@ -1167,9 +1292,8 @@ button{font-family:inherit}
     } catch (e) { /* older browser, ignore */ }
   }
 
-  function closeModal() {
-    if (typeof modal.close === 'function' && modal.open) modal.close();
-    else modal.removeAttribute('open');
+  /* runs for every way the dialog can close: button, backdrop, Escape key */
+  function afterModalClosed() {
     document.body.style.overflow = '';
     try {
       var url = new URL(window.location.href);
@@ -1179,19 +1303,39 @@ button{font-family:inherit}
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
+  function closeModal() {
+    if (typeof modal.close === 'function' && modal.open) {
+      modal.close();                 /* fires 'close' -> afterModalClosed */
+    } else {
+      modal.removeAttribute('open');
+      afterModalClosed();
+    }
+  }
+
   $('modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) {
     if (e.target === modal) closeModal();
   });
-  modal.addEventListener('close', function () { document.body.style.overflow = ''; });
+  modal.addEventListener('close', afterModalClosed);
 
+  var shareBusy = false;
   $('modalShare').addEventListener('click', function () {
     var btn = this;
     var link = window.location.href;
     var done = function () {
-      var original = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Link copied';
-      setTimeout(function () { btn.innerHTML = original; }, 1800);
+      if (shareBusy) return;               /* a 2nd click used to freeze the label on "Link copied" */
+      shareBusy = true;
+      var saved = Array.prototype.slice.call(btn.childNodes);
+      btn.textContent = '';
+      var ic = el('i', 'fa-solid fa-check');
+      ic.setAttribute('aria-hidden', 'true');
+      btn.appendChild(ic);
+      btn.appendChild(document.createTextNode(' Link copied'));
+      setTimeout(function () {
+        btn.textContent = '';
+        saved.forEach(function (n) { btn.appendChild(n); });
+        shareBusy = false;
+      }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link:', link); });
@@ -1201,6 +1345,12 @@ button{font-family:inherit}
   });
 
   /* ---------- structured data ---------- */
+  function langCode(name) {
+    var n = String(name || '').trim();
+    if (/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(n)) return n;
+    var map = { english: 'en', hindi: 'hi' };
+    return map[n.toLowerCase()] || 'en';
+  }
   function injectSchema(data) {
     var person = {
       '@type': 'Person',
@@ -1225,9 +1375,9 @@ button{font-family:inherit}
         name: book.title,
         author: { '@id': 'https://www.sudhirnama.in/#person' },
         url: 'https://books.sudhirnama.in/?book=' + encodeURIComponent(book.id),
-        image: book.cover,
+        image: book.cover || undefined,
         description: book.description,
-        inLanguage: book.language || 'en',
+        inLanguage: langCode(book.language),
         bookFormat: book.format === 'Paperback' ? 'https://schema.org/Paperback' : undefined,
         genre: book.category
       };
@@ -1237,7 +1387,7 @@ button{font-family:inherit}
           price: book.price,
           priceCurrency: book.currency || 'INR',
           availability: book.available ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-          url: book.buyUrl
+          url: book.buyUrl || undefined
         };
       }
       return { '@type': 'ListItem', position: i + 1, item: item };
@@ -1276,7 +1426,7 @@ button{font-family:inherit}
     stateBox.hidden = false;
     grid.hidden = true;
 
-    fetch(DATA_URL, { cache: 'no-cache' })
+    fetch(DATA_URL, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
