@@ -96,6 +96,27 @@
       "available": true
     },
     {
+      "id": "cuet-ug-chemistry-scorer",
+      "title": "CUET UG Chemistry Scorer PYQs & Chapter-Wise Question Bank",
+      "subtitle": "Practice Question Bank",
+      "cover": "https://images.sudhirnama.in/images/cuet-chemistry-scorer.webp",
+      "description": "CUET Chemistry Scorer has previous-year papers (2022–2026) with solutions and ten chapters of focused practice. Each chapter has 210–225 questions in five formats: MCQs Type I and II, Matching, Assertion-Reason and Case-Based, with an answer key at the end.",
+      "price": null,
+      "currency": "INR",
+      "buyLabel": "Buy Now",
+      "buyUrl": "https://www.sudhirnama.in/p/cuet-ug-chemistry-scorer-pyqs-and.html",
+      "category": "Chemistry",
+      "language": "English",
+      "format": "Paperback",
+      "tags": [
+        "CUET UG",
+        "CUET Chemistry",
+        "CUET Exam"
+      ],
+      "featured": true,
+      "available": true
+    },
+    {
       "id": "gate-chemistry-pyqs-master-book",
       "title": "GATE Chemistry PYQs Master Book",
       "subtitle": "2000 to 2026",
@@ -183,27 +204,7 @@
       "featured": true,
       "available": true
     },
-    {
-      "id": "cuet-ug-chemistry-scorer",
-      "title": "CUET UG Chemistry Scorer PYQs & Chapter-Wise Question Bank",
-      "subtitle": "Practice Question Bank",
-      "cover": "https://images.sudhirnama.in/images/cuet-chemistry-scorer.webp",
-      "description": "CUET Chemistry Scorer has previous-year papers (2022–2026) with solutions and ten chapters of focused practice. Each chapter has 210–225 questions in five formats: MCQs Type I and II, Matching, Assertion-Reason and Case-Based, with an answer key at the end.",
-      "price": null,
-      "currency": "INR",
-      "buyLabel": "Buy Now",
-      "buyUrl": "https://www.sudhirnama.in/p/cuet-ug-chemistry-scorer-pyqs-and.html",
-      "category": "Chemistry",
-      "language": "English",
-      "format": "Paperback",
-      "tags": [
-        "CUET UG",
-        "CUET Chemistry",
-        "CUET Exam"
-      ],
-      "featured": true,
-      "available": true
-    },
+    
     {
       "id": "organometallic-chemistry-made-easy",
       "title": "Organometallic Chemistry Made Easy",
